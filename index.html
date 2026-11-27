@@ -1,16 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Project Inquiry | Nikil </title>
+<title>Project Inquiry | Nikil</title>
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
 * {
     margin: 0;
     padding: 0;
@@ -19,10 +16,8 @@
 
 :root {
     --dark: #24102f;
-    --dark-soft: #351044;
     --pink: #ff00c8;
     --purple: #a400ff;
-    --cream: #faf5ff;
     --white: #ffffff;
     --muted: #96849e;
     --border: #eee1f5;
@@ -36,8 +31,6 @@ body {
     padding: 55px 20px;
 }
 
-/* MAIN WRAPPER */
-
 .wrapper {
     max-width: 1150px;
     margin: auto;
@@ -49,8 +42,6 @@ body {
     box-shadow: 0 25px 80px rgba(119, 0, 170, 0.12);
 }
 
-/* LEFT PANEL */
-
 .sidebar {
     background: linear-gradient(155deg, #a400ff 0%, #7900d4 48%, #ff00c8 115%);
     color: white;
@@ -61,24 +52,24 @@ body {
     overflow: hidden;
 }
 
-.sidebar::before {
+.sidebar::before,
+.sidebar::after {
     content: "";
     position: absolute;
-    width: 330px;
-    height: 330px;
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 50%;
     right: -180px;
+}
+
+.sidebar::before {
+    width: 330px;
+    height: 330px;
     top: 250px;
 }
 
 .sidebar::after {
-    content: "";
-    position: absolute;
     width: 230px;
     height: 230px;
-    border: 1px solid rgba(255,255,255,0.17);
-    border-radius: 50%;
     right: -130px;
     top: 300px;
 }
@@ -92,7 +83,8 @@ body {
     z-index: 2;
 }
 
-.brand span {
+.brand span,
+.sidebar h1 span {
     color: #ffb5ed;
 }
 
@@ -114,10 +106,6 @@ body {
     letter-spacing: -2px;
     position: relative;
     z-index: 2;
-}
-
-.sidebar h1 span {
-    color: #ffb5ed;
 }
 
 .sidebar-description {
@@ -174,8 +162,6 @@ body {
     background: #ffb5ed;
 }
 
-/* RIGHT CONTENT */
-
 .content {
     padding: 45px 50px;
 }
@@ -217,8 +203,6 @@ body {
     line-height: 1.8;
 }
 
-/* SECTION HEADINGS */
-
 .section-title {
     display: flex;
     align-items: center;
@@ -244,8 +228,6 @@ body {
     font-size: 11px;
     font-weight: 800;
 }
-
-/* FORM */
 
 .form-grid {
     display: grid;
@@ -311,37 +293,9 @@ textarea {
     line-height: 1.7;
 }
 
-/* DATE */
-
 input[type="date"] {
     cursor: pointer;
 }
-
-/* UPLOAD */
-
-.upload-box {
-    display: none;
-    background: #fcf5ff;
-    border: 1px dashed #c56ae9;
-    border-radius: 9px;
-    padding: 22px;
-    margin-top: 15px;
-}
-
-.upload-box p {
-    font-size: 12px;
-    color: #96849e;
-    line-height: 1.8;
-    margin-bottom: 14px;
-}
-
-input[type="file"] {
-    background: white;
-    border: 1px solid #eee1f5;
-    cursor: pointer;
-}
-
-/* SUBMIT */
 
 .btn {
     width: 100%;
@@ -370,12 +324,16 @@ input[type="file"] {
     box-shadow: 0 12px 25px rgba(164,0,255,0.25);
 }
 
+.btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
 .btn span {
     color: white;
     font-size: 18px;
 }
-
-/* THANK YOU */
 
 .thank-you {
     display: none;
@@ -390,7 +348,17 @@ input[type="file"] {
     text-align: center;
 }
 
-/* FOOTER */
+.error-message {
+    display: none;
+    margin-top: 15px;
+    padding: 14px;
+    border-radius: 7px;
+    background: #fff0f0;
+    border: 1px solid #ffcaca;
+    color: #a00000;
+    font-size: 13px;
+    line-height: 1.6;
+}
 
 .footer {
     margin-top: 35px;
@@ -409,10 +377,7 @@ input[type="file"] {
     color: #a400ff;
 }
 
-/* RESPONSIVE */
-
 @media(max-width: 850px) {
-
     .wrapper {
         grid-template-columns: 1fr;
         max-width: 650px;
@@ -438,11 +403,9 @@ input[type="file"] {
     .content {
         padding: 40px 30px;
     }
-
 }
 
 @media(max-width: 500px) {
-
     body {
         padding: 15px 10px;
     }
@@ -480,9 +443,7 @@ input[type="file"] {
     .section-title {
         font-size: 15px;
     }
-
 }
-
 </style>
 </head>
 
@@ -527,12 +488,10 @@ input[type="file"] {
         </div>
 
         <div class="sidebar-bottom">
-
             <div class="availability">
                 <span></span>
                 Open for Creative Projects
             </div>
-
         </div>
 
     </aside>
@@ -543,7 +502,6 @@ input[type="file"] {
     <main class="content">
 
         <div class="topline">
-
             <div class="topline-label">
                 PROJECT ENQUIRY
             </div>
@@ -551,7 +509,6 @@ input[type="file"] {
             <div class="step-label">
                 LET'S GET STARTED
             </div>
-
         </div>
 
         <h2 class="heading">
@@ -564,97 +521,99 @@ input[type="file"] {
         </p>
 
 
-        <form id="whatsappForm">
+        <form
+            id="inquiryForm"
+            action="https://formsubmit.co/ajax/connectnikil@gmail.com"
+            method="POST"
+        >
 
+            <input type="hidden" name="_subject" value="New Project Inquiry - Nikil Designs">
+            <input type="hidden" name="_template" value="table">
 
             <!-- PERSONAL DETAILS -->
 
             <h3 class="section-title">
-
                 <span class="section-number">01</span>
-
                 Personal Details
-
             </h3>
-
 
             <div class="form-grid">
 
                 <div class="form-group">
-
-                    <label>
+                    <label for="name">
                         Full Name <span class="required">*</span>
                     </label>
 
                     <input
                         type="text"
                         id="name"
+                        name="Full Name"
                         placeholder="Your full name"
                         required
                     >
-
                 </div>
 
-
                 <div class="form-group">
-
-                    <label>
+                    <label for="email">
                         Email Address <span class="required">*</span>
                     </label>
 
                     <input
                         type="email"
                         id="email"
+                        name="email"
                         placeholder="Your email address"
                         required
                     >
-
                 </div>
 
+                <div class="form-group">
+                    <label for="phone">
+                        Phone Number <span class="required">*</span>
+                    </label>
 
-                <div class="form-group full">
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="Phone Number"
+                        placeholder="Your phone number"
+                        required
+                    >
+                </div>
 
-                    <label>
+                <div class="form-group">
+                    <label for="brand">
                         Business / Brand Name / Social Media Handle
                     </label>
 
                     <input
                         type="text"
                         id="brand"
+                        name="Business / Brand / Social Media Handle"
                         placeholder="Your brand name or Instagram handle"
                     >
-
                 </div>
 
             </div>
 
 
-
             <!-- PROJECT DETAILS -->
 
             <h3 class="section-title">
-
                 <span class="section-number">02</span>
-
                 Project Details
-
             </h3>
-
 
             <div class="form-grid">
 
-
                 <div class="form-group">
-
-                    <label>
-                        What type of design do you need ?
+                    <label for="designType">
+                        What type of design do you need?
                         <span class="required">*</span>
                     </label>
 
-                    <select id="designType" required>
-
+                    <select id="designType" name="Design Type" required>
                         <option value="">Select Design Type</option>
-
                         <option>Social Media Post Design</option>
                         <option>Instagram Carousel Design</option>
                         <option>Instagram Story Design</option>
@@ -667,121 +626,76 @@ input[type="file"] {
                         <option>Business Card Design</option>
                         <option>UI/UX Design</option>
                         <option>Other</option>
-
                     </select>
-
                 </div>
 
-
                 <div class="form-group">
-
-                    <label>
-                        How many designs do you need ?
+                    <label for="quantity">
+                        How many designs do you need?
                         <span class="required">*</span>
                     </label>
 
-                    <select id="quantity" required>
-
+                    <select id="quantity" name="Number of Designs" required>
                         <option value="">Select Quantity</option>
-
                         <option>1</option>
                         <option>2</option>
                         <option>3</option>
                         <option>4</option>
                         <option>Above 5</option>
-
                     </select>
-
                 </div>
 
-
                 <div class="form-group full">
-
-                    <label>
+                    <label for="project">
                         Briefly describe your project
                         <span class="required">*</span>
                     </label>
 
                     <textarea
                         id="project"
+                        name="Project Description"
                         placeholder="Tell me about your project, goals, requirements and creative ideas..."
                         required
                     ></textarea>
-
                 </div>
 
-
                 <div class="form-group full">
-
-                    <label>
-                        Do you have any design references ?
+                    <label for="hasReferences">
+                        Do you have any design references?
                         <span class="required">*</span>
                     </label>
 
-                    <select id="hasReferences" required>
-
+                    <select
+                        id="hasReferences"
+                        name="Design References"
+                        required
+                    >
                         <option value="">Select an Option</option>
-
                         <option value="Yes">Yes</option>
                         <option value="No">No</option>
-
                     </select>
-
                 </div>
 
-
             </div>
-
-
-            <!-- IMAGE UPLOAD -->
-
-            <div class="upload-box" id="uploadBox">
-
-                <label>
-                    Upload Your Design References
-                </label>
-
-                <p>
-                    Upload reference images that will help me understand
-                    your design preferences. You can select multiple images.
-                </p>
-
-                <input
-                    type="file"
-                    id="referenceImages"
-                    accept="image/*"
-                    multiple
-                >
-
-            </div>
-
 
 
             <!-- BUDGET AND DEADLINE -->
 
             <h3 class="section-title">
-
                 <span class="section-number">03</span>
-
                 Budget & Deadline
-
             </h3>
-
 
             <div class="form-grid">
 
-
                 <div class="form-group">
-
-                    <label>
-                        What is your estimated budget ?
+                    <label for="budget">
+                        What is your estimated budget?
                         <span class="required">*</span>
                     </label>
 
-                    <select id="budget" required>
-
+                    <select id="budget" name="Estimated Budget" required>
                         <option value="">Select Your Budget</option>
-
                         <option>Below ₹500</option>
                         <option>₹500 - ₹1,000</option>
                         <option>₹1,000 - ₹3,000</option>
@@ -791,76 +705,63 @@ input[type="file"] {
                         <option>₹15,000 - ₹20,000</option>
                         <option>Above ₹20,000</option>
                         <option>Let's Discuss</option>
-
                     </select>
-
                 </div>
 
-
                 <div class="form-group">
-
-                    <label>
-                        When do you need the design ?
+                    <label for="deadline">
+                        When do you need the design?
                         <span class="required">*</span>
                     </label>
 
                     <input
                         type="date"
                         id="deadline"
+                        name="Required Deadline"
                         required
                     >
-
                 </div>
 
-
             </div>
-
 
 
             <!-- ADDITIONAL INFORMATION -->
 
             <h3 class="section-title">
-
                 <span class="section-number">04</span>
-
                 Additional Information
-
             </h3>
 
-
             <div class="form-group">
-
-                <label>
-                    Any other instructions or details you'd like me to know ?
+                <label for="additional">
+                    Any other instructions or details you'd like me to know?
                 </label>
 
                 <textarea
                     id="additional"
+                    name="Additional Information"
                     placeholder="Share additional information, preferences, color choices, special requirements, etc."
                 ></textarea>
-
             </div>
-
 
 
             <!-- SUBMIT -->
 
-            <button type="submit" class="btn">
-
+            <button type="submit" class="btn" id="submitButton">
                 SEND PROJECT INQUIRY
-
                 <span>↗</span>
-
             </button>
 
+            <div class="error-message" id="errorMessage" role="alert">
+                Sorry, your inquiry could not be submitted. Please try again.
+            </div>
 
         </form>
 
 
-
         <!-- THANK YOU MESSAGE -->
 
-        <div class="thank-you" id="thankYou">
+        <div class="thank-you" id="thankYou" role="status">
 
             <strong>
                 Thank You for Choosing My Creative Services!
@@ -868,11 +769,10 @@ input[type="file"] {
 
             <br><br>
 
-            I'll review your requirements and get back to you shortly
-            to discuss the next steps.
+            Your project inquiry has been submitted successfully.
+            I'll review your requirements and get back to you shortly.
 
         </div>
-
 
 
         <!-- FOOTER -->
@@ -894,11 +794,9 @@ input[type="file"] {
 
         </footer>
 
-
     </main>
 
 </div>
-
 
 
 <script>
@@ -914,149 +812,66 @@ const localToday = new Date(
 document.getElementById("deadline").setAttribute("min", localToday);
 
 
-// SHOW / HIDE IMAGE UPLOAD
+// FORM SUBMISSION
 
-const referenceSelect = document.getElementById("hasReferences");
+const inquiryForm = document.getElementById("inquiryForm");
+const submitButton = document.getElementById("submitButton");
+const thankYou = document.getElementById("thankYou");
+const errorMessage = document.getElementById("errorMessage");
 
-const uploadBox = document.getElementById("uploadBox");
-
-const referenceImages = document.getElementById("referenceImages");
-
-referenceSelect.addEventListener("change", function() {
-
-    if (this.value === "Yes") {
-
-        uploadBox.style.display = "block";
-
-    } else {
-
-        uploadBox.style.display = "none";
-
-        referenceImages.value = "";
-
-    }
-
-});
-
-
-// WHATSAPP FORM SUBMISSION
-
-document.getElementById("whatsappForm").addEventListener("submit", function(event) {
+inquiryForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
+    errorMessage.style.display = "none";
 
-    // FORM VALUES
+    submitButton.disabled = true;
+    submitButton.innerHTML = "SUBMITTING...";
 
-    const name = document.getElementById("name").value.trim();
+    try {
 
-    const brand = document.getElementById("brand").value.trim();
+        const formData = new FormData(inquiryForm);
 
-    const email = document.getElementById("email").value.trim();
+        const response = await fetch(inquiryForm.action, {
+            method: "POST",
+            body: formData,
+            headers: {
+                "Accept": "application/json"
+            }
+        });
 
-    const designType = document.getElementById("designType").value;
+        const data = await response.json();
 
-    const quantity = document.getElementById("quantity").value;
+        // FormSubmit can return success as a string or boolean.
+        if (
+            response.ok &&
+            (data.success === true || data.success === "true")
+        ) {
 
-    const project = document.getElementById("project").value.trim();
+            inquiryForm.style.display = "none";
+            thankYou.style.display = "block";
 
-    const hasReferences = referenceSelect.value;
+        } else {
 
-    const budget = document.getElementById("budget").value;
+            throw new Error(
+                data.message || "Submission was not accepted."
+            );
 
-    const deadline = document.getElementById("deadline").value;
+        }
 
-    const additional = document.getElementById("additional").value.trim();
+    } catch (error) {
 
+        console.error("Form submission error:", error);
 
-    // SELECTED IMAGE NAMES
+        errorMessage.textContent =
+            "Sorry, your inquiry could not be submitted. Please check your internet connection and try again.";
 
-    const files = referenceImages.files;
+        errorMessage.style.display = "block";
 
-    let imageNames = "No images uploaded";
-
-    if (files.length > 0) {
-
-        imageNames = Array.from(files)
-            .map(file => file.name)
-            .join(", ");
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'SEND PROJECT INQUIRY <span>↗</span>';
 
     }
-
-
-    // WHATSAPP NUMBER
-
-    const phoneNumber = "919309827909";
-
-
-    // WHATSAPP MESSAGE
-
-    const message =
-
-`✨ NEW PROJECT INQUIRY ✨
-
-━━━━━━━━━━━━━━━━━━
-
-👤 PERSONAL DETAILS
-
-Full Name: ${name}
-
-Business / Brand / Handle: ${brand || "Not Provided"}
-
-Email Address: ${email}
-
-
-━━━━━━━━━━━━━━━━━━
-
-🎨 PROJECT DETAILS
-
-Design Type: ${designType}
-
-Number of Designs: ${quantity}
-
-Project Description:
-
-${project}
-
-
-Design References: ${hasReferences}
-
-Uploaded Images: ${imageNames}
-
-
-━━━━━━━━━━━━━━━━━━
-
-💰 BUDGET & DEADLINE
-
-Estimated Budget: ${budget}
-
-Required Deadline: ${deadline}
-
-
-━━━━━━━━━━━━━━━━━━
-
-📝 ADDITIONAL INFORMATION
-
-${additional || "Not Provided"}
-
-
-━━━━━━━━━━━━━━━━━━
-
-Thank you for your time!
-
-Looking forward to working together. 🚀`;
-
-
-    // OPEN WHATSAPP
-
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-
-    window.open(url, "_blank", "noopener,noreferrer");
-
-
-    // THANK YOU MESSAGE
-
-    document.getElementById("thankYou").style.display = "block";
 
 });
 
