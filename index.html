@@ -7,9 +7,6 @@
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- Flatpickr Date Picker -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-
 <style>
 * {
     margin: 0;
@@ -296,8 +293,8 @@ textarea {
     line-height: 1.7;
 }
 
-input[type="text"] {
-    cursor: text;
+input[type="date"] {
+    cursor: pointer;
 }
 
 .btn {
@@ -378,30 +375,6 @@ input[type="text"] {
 
 .footer-text strong {
     color: #a400ff;
-}
-
-/* DATE PICKER STYLING */
-
-.flatpickr-calendar {
-    border-radius: 10px !important;
-    box-shadow: 0 10px 35px rgba(119,0,170,0.15) !important;
-    font-family: 'DM Sans', sans-serif !important;
-}
-
-.flatpickr-day.selected,
-.flatpickr-day.startRange,
-.flatpickr-day.endRange {
-    background: #a400ff !important;
-    border-color: #a400ff !important;
-}
-
-.flatpickr-day.today {
-    border-color: #ff00c8 !important;
-}
-
-.flatpickr-day:hover {
-    background: #f3e1ff !important;
-    border-color: #f3e1ff !important;
 }
 
 @media(max-width: 850px) {
@@ -742,12 +715,10 @@ input[type="text"] {
                     </label>
 
                     <input
-                        type="text"
+                        type="date"
                         id="deadline"
                         name="Required Deadline"
-                        placeholder="DD-MM-YYYY"
                         required
-                        readonly
                     >
                 </div>
 
@@ -828,21 +799,17 @@ input[type="text"] {
 </div>
 
 
-<!-- FLATPICKR LIBRARY -->
-
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-
-
 <script>
 
-// DATE PICKER - DD-MM-YYYY FORMAT
+// MINIMUM DEADLINE: TODAY
 
-flatpickr("#deadline", {
-    dateFormat: "d-m-Y",
-    minDate: "today",
-    disableMobile: true,
-    allowInput: false
-});
+const today = new Date();
+
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+document.getElementById("deadline").setAttribute("min", localToday);
 
 
 // FORM SUBMISSION
@@ -875,6 +842,7 @@ inquiryForm.addEventListener("submit", async function(event) {
 
         const data = await response.json();
 
+        // FormSubmit can return success as a string or boolean.
         if (
             response.ok &&
             (data.success === true || data.success === "true")
