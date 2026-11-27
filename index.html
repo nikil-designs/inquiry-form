@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Project Inquiry | Nikil </title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dark: #24102f;
+    --dark-soft: #351044;
+    --pink: #ff00c8;
+    --purple: #a400ff;
+    --cream: #faf5ff;
+    --white: #ffffff;
+    --muted: #96849e;
+    --border: #eee1f5;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f8f0ff;
+    color: var(--dark);
+    min-height: 100vh;
+    padding: 55px 20px;
+}
+
+/* MAIN WRAPPER */
+
+.wrapper {
+    max-width: 1150px;
+    margin: auto;
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(119, 0, 170, 0.12);
+}
+
+/* LEFT PANEL */
+
+.sidebar {
+    background: linear-gradient(155deg, #a400ff 0%, #7900d4 48%, #ff00c8 115%);
+    color: white;
+    padding: 45px 35px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sidebar::before {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    right: -180px;
+    top: 250px;
+}
+
+.sidebar::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(255,255,255,0.17);
+    border-radius: 50%;
+    right: -130px;
+    top: 300px;
+}
+
+.brand {
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 2;
+}
+
+.brand span {
+    color: #ffb5ed;
+}
+
+.tag {
+    margin-top: 75px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #ffc4f1;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.sidebar h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 43px;
+    line-height: 1.17;
+    margin-top: 20px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    position: relative;
+    z-index: 2;
+}
+
+.sidebar h1 span {
+    color: #ffb5ed;
+}
+
+.sidebar-description {
+    color: #f0dafa;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 22px;
+    max-width: 260px;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    margin: 45px 0 30px;
+}
+
+.info-label {
+    font-size: 10px;
+    color: #e8c7f7;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.info-text {
+    color: white;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 65px;
+    position: relative;
+    z-index: 2;
+}
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: rgba(255,255,255,0.14);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.availability span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffb5ed;
+}
+
+/* RIGHT CONTENT */
+
+.content {
+    padding: 45px 50px;
+}
+
+.topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.topline-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #a400ff;
+    text-transform: uppercase;
+}
+
+.step-label {
+    font-size: 11px;
+    color: #a58bab;
+}
+
+.heading {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg, #a400ff, #ff00c8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #96849e;
+    margin-top: 10px;
+    line-height: 1.8;
+}
+
+/* SECTION HEADINGS */
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 38px 0 23px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    color: #48205c;
+}
+
+.section-number {
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #a400ff, #ff00c8);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 19px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: #49364f;
+}
+
+.required {
+    color: #ff00c8;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 14px 15px;
+    background: #fcf9ff;
+    border: 1px solid #eee1f5;
+    border-radius: 7px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--dark);
+    outline: none;
+    transition: 0.25s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #b6a8bd;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #a400ff;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(164,0,255,0.12);
+}
+
+select {
+    cursor: pointer;
+}
+
+textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+/* DATE */
+
+input[type="date"] {
+    cursor: pointer;
+}
+
+/* UPLOAD */
+
+.upload-box {
+    display: none;
+    background: #fcf5ff;
+    border: 1px dashed #c56ae9;
+    border-radius: 9px;
+    padding: 22px;
+    margin-top: 15px;
+}
+
+.upload-box p {
+    font-size: 12px;
+    color: #96849e;
+    line-height: 1.8;
+    margin-bottom: 14px;
+}
+
+input[type="file"] {
+    background: white;
+    border: 1px solid #eee1f5;
+    cursor: pointer;
+}
+
+/* SUBMIT */
+
+.btn {
+    width: 100%;
+    padding: 17px 20px;
+    margin-top: 15px;
+    background: linear-gradient(100deg, #a400ff, #ff00c8);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: 0.3s ease;
+    box-shadow: 0 8px 20px rgba(164,0,255,0.18);
+}
+
+.btn:hover {
+    background: linear-gradient(100deg, #ff00c8, #a400ff);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(164,0,255,0.25);
+}
+
+.btn span {
+    color: white;
+    font-size: 18px;
+}
+
+/* THANK YOU */
+
+.thank-you {
+    display: none;
+    margin-top: 22px;
+    padding: 20px;
+    border-radius: 9px;
+    background: linear-gradient(120deg, #f7eaff, #fff0fa);
+    border: 1px solid #e7c7f5;
+    color: #7020a0;
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 35px;
+    padding-top: 23px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.footer-text {
+    color: #a293aa;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.footer-text strong {
+    color: #a400ff;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+
+    .wrapper {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+    }
+
+    .sidebar {
+        min-height: 390px;
+        padding: 35px;
+    }
+
+    .tag {
+        margin-top: 45px;
+    }
+
+    .sidebar h1 {
+        font-size: 38px;
+    }
+
+    .sidebar-bottom {
+        padding-top: 35px;
+    }
+
+    .content {
+        padding: 40px 30px;
+    }
+
+}
+
+@media(max-width: 500px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .wrapper {
+        border-radius: 12px;
+    }
+
+    .sidebar {
+        padding: 30px 25px;
+        min-height: 370px;
+    }
+
+    .sidebar h1 {
+        font-size: 35px;
+    }
+
+    .content {
+        padding: 30px 20px;
+    }
+
+    .heading {
+        font-size: 25px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .section-title {
+        font-size: 15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- LEFT SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            NIKIL PRASAD<span></span>
+        </div>
+
+        <div class="tag">
+            nikil designs
+        </div>
+
+        <h1>
+            Let's create<br>
+            something<br>
+            <span>remarkable.</span>
+        </h1>
+
+        <p class="sidebar-description">
+            Great design starts with a great conversation.
+            Tell me about your vision, and let's transform
+            your ideas into something extraordinary.
+        </p>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="info-label">
+            WHAT I DO
+        </div>
+
+        <div class="info-text">
+            Creative Design<br>
+            Visual Identity<br>
+            Digital Experiences
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="availability">
+                <span></span>
+                Open for Creative Projects
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN FORM -->
+
+    <main class="content">
+
+        <div class="topline">
+
+            <div class="topline-label">
+                PROJECT ENQUIRY
+            </div>
+
+            <div class="step-label">
+                LET'S GET STARTED
+            </div>
+
+        </div>
+
+        <h2 class="heading">
+            Tell me about your project.
+        </h2>
+
+        <p class="subtitle">
+            Share your project details, requirements and creative
+            ideas. I'll review your information and get back to you shortly.
+        </p>
+
+
+        <form id="whatsappForm">
+
+
+            <!-- PERSONAL DETAILS -->
+
+            <h3 class="section-title">
+
+                <span class="section-number">01</span>
+
+                Personal Details
+
+            </h3>
+
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>
+                        Full Name <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email Address <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Your email address"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Business / Brand Name / Social Media Handle
+                    </label>
+
+                    <input
+                        type="text"
+                        id="brand"
+                        placeholder="Your brand name or Instagram handle"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PROJECT DETAILS -->
+
+            <h3 class="section-title">
+
+                <span class="section-number">02</span>
+
+                Project Details
+
+            </h3>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        What type of design do you need ?
+                        <span class="required">*</span>
+                    </label>
+
+                    <select id="designType" required>
+
+                        <option value="">Select Design Type</option>
+
+                        <option>Social Media Post Design</option>
+                        <option>Instagram Carousel Design</option>
+                        <option>Instagram Story Design</option>
+                        <option>Logo Design</option>
+                        <option>Brand Identity Design</option>
+                        <option>Poster / Flyer Design</option>
+                        <option>Banner Design</option>
+                        <option>Thumbnail Design</option>
+                        <option>Packaging Design</option>
+                        <option>Business Card Design</option>
+                        <option>UI/UX Design</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        How many designs do you need ?
+                        <span class="required">*</span>
+                    </label>
+
+                    <select id="quantity" required>
+
+                        <option value="">Select Quantity</option>
+
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>Above 5</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Briefly describe your project
+                        <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                        id="project"
+                        placeholder="Tell me about your project, goals, requirements and creative ideas..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-group full">
+
+                    <label>
+                        Do you have any design references ?
+                        <span class="required">*</span>
+                    </label>
+
+                    <select id="hasReferences" required>
+
+                        <option value="">Select an Option</option>
+
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- IMAGE UPLOAD -->
+
+            <div class="upload-box" id="uploadBox">
+
+                <label>
+                    Upload Your Design References
+                </label>
+
+                <p>
+                    Upload reference images that will help me understand
+                    your design preferences. You can select multiple images.
+                </p>
+
+                <input
+                    type="file"
+                    id="referenceImages"
+                    accept="image/*"
+                    multiple
+                >
+
+            </div>
+
+
+
+            <!-- BUDGET AND DEADLINE -->
+
+            <h3 class="section-title">
+
+                <span class="section-number">03</span>
+
+                Budget & Deadline
+
+            </h3>
+
+
+            <div class="form-grid">
+
+
+                <div class="form-group">
+
+                    <label>
+                        What is your estimated budget ?
+                        <span class="required">*</span>
+                    </label>
+
+                    <select id="budget" required>
+
+                        <option value="">Select Your Budget</option>
+
+                        <option>Below ₹500</option>
+                        <option>₹500 - ₹1,000</option>
+                        <option>₹1,000 - ₹3,000</option>
+                        <option>₹3,000 - ₹5,000</option>
+                        <option>₹5,000 - ₹10,000</option>
+                        <option>₹10,000 - ₹15,000</option>
+                        <option>₹15,000 - ₹20,000</option>
+                        <option>Above ₹20,000</option>
+                        <option>Let's Discuss</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        When do you need the design ?
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="date"
+                        id="deadline"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ADDITIONAL INFORMATION -->
+
+            <h3 class="section-title">
+
+                <span class="section-number">04</span>
+
+                Additional Information
+
+            </h3>
+
+
+            <div class="form-group">
+
+                <label>
+                    Any other instructions or details you'd like me to know ?
+                </label>
+
+                <textarea
+                    id="additional"
+                    placeholder="Share additional information, preferences, color choices, special requirements, etc."
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- SUBMIT -->
+
+            <button type="submit" class="btn">
+
+                SEND PROJECT INQUIRY
+
+                <span>↗</span>
+
+            </button>
+
+
+        </form>
+
+
+
+        <!-- THANK YOU MESSAGE -->
+
+        <div class="thank-you" id="thankYou">
+
+            <strong>
+                Thank You for Choosing My Creative Services!
+            </strong>
+
+            <br><br>
+
+            I'll review your requirements and get back to you shortly
+            to discuss the next steps.
+
+        </div>
+
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <p class="footer-text">
+                Creative Design | Visual Identity | Digital Experiences
+            </p>
+
+            <p class="footer-text">
+                Designed & Created with Creativity by
+                <strong>Nikil Prasad</strong>
+            </p>
+
+            <p class="footer-text">
+                © <span id="currentYear"></span> Nikil Prasad. All Rights Reserved.
+            </p>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+// MINIMUM DEADLINE: TODAY
+
+const today = new Date();
+
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+document.getElementById("deadline").setAttribute("min", localToday);
+
+
+// SHOW / HIDE IMAGE UPLOAD
+
+const referenceSelect = document.getElementById("hasReferences");
+
+const uploadBox = document.getElementById("uploadBox");
+
+const referenceImages = document.getElementById("referenceImages");
+
+referenceSelect.addEventListener("change", function() {
+
+    if (this.value === "Yes") {
+
+        uploadBox.style.display = "block";
+
+    } else {
+
+        uploadBox.style.display = "none";
+
+        referenceImages.value = "";
+
+    }
+
+});
+
+
+// WHATSAPP FORM SUBMISSION
+
+document.getElementById("whatsappForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    // FORM VALUES
+
+    const name = document.getElementById("name").value.trim();
+
+    const brand = document.getElementById("brand").value.trim();
+
+    const email = document.getElementById("email").value.trim();
+
+    const designType = document.getElementById("designType").value;
+
+    const quantity = document.getElementById("quantity").value;
+
+    const project = document.getElementById("project").value.trim();
+
+    const hasReferences = referenceSelect.value;
+
+    const budget = document.getElementById("budget").value;
+
+    const deadline = document.getElementById("deadline").value;
+
+    const additional = document.getElementById("additional").value.trim();
+
+
+    // SELECTED IMAGE NAMES
+
+    const files = referenceImages.files;
+
+    let imageNames = "No images uploaded";
+
+    if (files.length > 0) {
+
+        imageNames = Array.from(files)
+            .map(file => file.name)
+            .join(", ");
+
+    }
+
+
+    // WHATSAPP NUMBER
+
+    const phoneNumber = "919309827909";
+
+
+    // WHATSAPP MESSAGE
+
+    const message =
+
+`✨ NEW PROJECT INQUIRY ✨
+
+━━━━━━━━━━━━━━━━━━
+
+👤 PERSONAL DETAILS
+
+Full Name: ${name}
+
+Business / Brand / Handle: ${brand || "Not Provided"}
+
+Email Address: ${email}
+
+
+━━━━━━━━━━━━━━━━━━
+
+🎨 PROJECT DETAILS
+
+Design Type: ${designType}
+
+Number of Designs: ${quantity}
+
+Project Description:
+
+${project}
+
+
+Design References: ${hasReferences}
+
+Uploaded Images: ${imageNames}
+
+
+━━━━━━━━━━━━━━━━━━
+
+💰 BUDGET & DEADLINE
+
+Estimated Budget: ${budget}
+
+Required Deadline: ${deadline}
+
+
+━━━━━━━━━━━━━━━━━━
+
+📝 ADDITIONAL INFORMATION
+
+${additional || "Not Provided"}
+
+
+━━━━━━━━━━━━━━━━━━
+
+Thank you for your time!
+
+Looking forward to working together. 🚀`;
+
+
+    // OPEN WHATSAPP
+
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
+
+    // THANK YOU MESSAGE
+
+    document.getElementById("thankYou").style.display = "block";
+
+});
+
+
+// CURRENT YEAR
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
